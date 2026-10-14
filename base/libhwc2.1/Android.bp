@@ -1,6 +1,10 @@
 
 cc_defaults {
     name: "libhwc2_defaults",
+    enabled: select(soong_config_variable("exynos_legacy", "hwc1"), {
+        "true": false,
+        default: true,
+    }),
     proprietary: true,
     cflags: [
         "-DHLOG_CODE=0",
