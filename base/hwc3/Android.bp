@@ -15,6 +15,10 @@
 
 cc_binary {
     name: "android.hardware.composer.hwc3-service.slsi",
+    enabled: select(soong_config_variable("exynos_legacy", "hwc1"), {
+        "true": false,
+        default: true,
+    }),
     init_rc: ["hwc3-slsi.rc"],
     vintf_fragments: ["hwc3-default.xml"],
     relative_install_path: "hw",
