@@ -18,6 +18,9 @@ soong_config_module_type_import {
 
 cc_defaults {
     name: "legacy_hwc_common_defaults",
+    include_dirs: [
+        "hardware/samsung_slsi-linaro/exynos/legacy/include",
+    ],
     defaults: [
         "exynos_legacy_board_defaults",
     ],

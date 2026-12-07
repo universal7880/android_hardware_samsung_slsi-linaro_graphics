@@ -5,6 +5,7 @@
 #include "videodev2.h"
 #include "videodev2_exynos_media.h"
 #include "exynos_format.h"
+#include <exynos_gralloc_usage.h>
 
 #define UHD_WIDTH       3840
 #define UHD_HEIGHT      2160
