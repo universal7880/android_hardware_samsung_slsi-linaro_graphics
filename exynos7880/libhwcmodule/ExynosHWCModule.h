@@ -20,7 +20,11 @@
 
 #define VSYNC_DEV_PREFIX "/sys/devices/"
 #define VSYNC_DEV_MIDDLE "14850000.sysmmu/14850000.sysmmu/"
+#ifdef USES_EXYNOS7870
+#define VSYNC_DEV_NAME  "14830000.decon_fb/vsync"
+#else
 #define VSYNC_DEV_NAME  "14830000.decon_f/vsync"
+#endif
 
 #define FIMD_WORD_SIZE_BYTES   16
 #define FIMD_BURSTLEN   16

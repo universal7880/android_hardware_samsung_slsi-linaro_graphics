@@ -231,7 +231,12 @@ void ExynosPrimaryDisplay::dump_win_config(struct decon_win_config *config)
     struct decon_win_config *cfg;
     const char *state[] = { "DSBL", "COLR", "BUFF", "UPDT" };
     const char *blending[] = { "NOBL", "PMUL", "COVR" };
-    const char *idma[] = { "G0", "G1", "V0", "V1", "VR0", "VR1", "G2" };
+#ifdef USES_EXYNOS7870
+    const char *idma[] = { "G0", "G1", "V0", "V1", "VR0", "VR1", "G2", "G3" };
+#else
+    const char *idma[] = { "G0", "G1", "G2", "V0", "V1", "G3", "VR0", "VR1", "WB" };
+#endif
+    static_assert(sizeof(idma) / sizeof(idma[0]) == MAX_DECON_DMA_TYPE);
 
     for (win = 0; win < MAX_DECON_WIN; win++) {
         cfg = &config[win];
@@ -255,7 +260,7 @@ void ExynosPrimaryDisplay::dump_win_config(struct decon_win_config *config)
                 cfg->fd_idma[1], cfg->fd_idma[2],
                 cfg->fence_fd, cfg->protection,
                 cfg->plane_alpha, blending[cfg->blending],
-                idma[cfg->idma_type], cfg->format,
+                cfg->idma_type < MAX_DECON_DMA_TYPE ? idma[cfg->idma_type] : "?", cfg->format,
                 cfg->src.x, cfg->src.y, cfg->src.x + cfg->src.w, cfg->src.y + cfg->src.h,
                 cfg->src.f_w, cfg->src.f_h,
                 cfg->dst.x, cfg->dst.y, cfg->dst.x + cfg->dst.w, cfg->dst.y + cfg->dst.h,
@@ -377,6 +382,9 @@ int ExynosPrimaryDisplay::handleWindowUpdate(hwc_display_contents_1_t __unused *
                 if (fmt == DECON_PIXEL_FORMAT_RGBA_5551 || fmt == DECON_PIXEL_FORMAT_RGB_565 )
                         bitsPerPixel = 16;
                 else if (fmt == DECON_PIXEL_FORMAT_NV12 || fmt == DECON_PIXEL_FORMAT_NV21 ||
+#ifdef USES_EXYNOS7870
+                    fmt == DECON_PIXEL_FORMAT_NV21M_FULL ||
+#endif
                     fmt == DECON_PIXEL_FORMAT_NV12M || fmt == DECON_PIXEL_FORMAT_NV21M)
                         bitsPerPixel = 12;
                 else

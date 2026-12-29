@@ -18,7 +18,12 @@
  ****************************************************************************/
 #ifndef ___SAMSUNG_DECON_H__
 #define ___SAMSUNG_DECON_H__
+/* S3CFB_WIN_CONFIG encodes the size of the entire window array. */
+#ifdef USES_EXYNOS7870
+#define MAX_DECON_WIN (7)
+#else
 #define MAX_DECON_WIN (8)
+#endif
 #define DECON_WIN_UPDATE_IDX MAX_DECON_WIN
 #define MAX_BUF_PLANE_CNT (3)
 #define IDMA_MAX MAX_DECON_DMA_TYPE
@@ -82,7 +87,11 @@ enum decon_pixel_format {
   DECON_PIXEL_FORMAT_YVU420,
   DECON_PIXEL_FORMAT_YUV420M,
   DECON_PIXEL_FORMAT_YVU420M,
+#ifdef USES_EXYNOS7870
+  DECON_PIXEL_FORMAT_NV21M_FULL,
+#else
   DECON_PIXEL_FORMAT_NV12N,
+#endif
   DECON_PIXEL_FORMAT_MAX,
 };
 enum decon_blending {
@@ -110,6 +119,14 @@ enum vpp_csc_eq {
 enum decon_idma_type {
   IDMA_G0 = 0x0,
   IDMA_G1,
+#ifdef USES_EXYNOS7870
+  IDMA_VG0,
+  IDMA_VG1,
+  IDMA_VGR0,
+  IDMA_VGR1,
+  IDMA_G2,
+  IDMA_G3,
+#else
   IDMA_G2,
   IDMA_VG0,
   IDMA_VG1,
@@ -117,6 +134,7 @@ enum decon_idma_type {
   IDMA_VGR0,
   IDMA_VGR1,
   ODMA_WB,
+#endif
   MAX_DECON_DMA_TYPE,
 };
 struct vpp_params {

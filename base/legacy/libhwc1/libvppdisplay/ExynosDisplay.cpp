@@ -190,10 +190,15 @@ enum decon_pixel_format halFormatToS3CFormat(int format)
     case HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_P_M:
         return DECON_PIXEL_FORMAT_YUV420M;
     case HAL_PIXEL_FORMAT_EXYNOS_YCrCb_420_SP_M:
+        return DECON_PIXEL_FORMAT_NV21M;
 #ifdef USES_FULL_RANGE_YUV
     case HAL_PIXEL_FORMAT_EXYNOS_YCrCb_420_SP_M_FULL:
-#endif
+#ifdef USES_EXYNOS7870
+        return DECON_PIXEL_FORMAT_NV21M_FULL;
+#else
         return DECON_PIXEL_FORMAT_NV21M;
+#endif
+#endif
     case HAL_PIXEL_FORMAT_YCrCb_420_SP:
         return DECON_PIXEL_FORMAT_NV21;
     case HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SP_M:
@@ -204,8 +209,10 @@ enum decon_pixel_format halFormatToS3CFormat(int format)
     case HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SPN_S10B:
         return DECON_PIXEL_FORMAT_NV12N_10B;
 #endif
+#ifndef USES_EXYNOS7870
     case HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SPN:
         return DECON_PIXEL_FORMAT_NV12N;
+#endif
     default:
         return DECON_PIXEL_FORMAT_MAX;
     }
@@ -237,8 +244,13 @@ int S3CFormatToHalFormat(enum decon_pixel_format format)
     /* HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SP_M_PRIV, HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SP_M_S10B */
     case DECON_PIXEL_FORMAT_NV12M:
         return HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SP_M;
+#ifdef USES_EXYNOS7870
+    case DECON_PIXEL_FORMAT_NV21M_FULL:
+        return HAL_PIXEL_FORMAT_EXYNOS_YCrCb_420_SP_M_FULL;
+#else
     case DECON_PIXEL_FORMAT_NV12N:
         return HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SPN;
+#endif
 #ifndef USES_LEGACY_DECON
     case DECON_PIXEL_FORMAT_NV12N_10B:
         return HAL_PIXEL_FORMAT_EXYNOS_YCbCr_420_SPN_S10B;
