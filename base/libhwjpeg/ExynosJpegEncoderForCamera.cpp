@@ -110,10 +110,6 @@ ExynosJpegEncoderForCamera::ExynosJpegEncoderForCamera(bool bBTBComp)
     if (IsBTBCompressionSupported())
         SetState(STATE_THUMBSIZE_CHANGED);
 
-    memset(m_appInfo, 0, sizeof(m_appInfo));
-    m_extraInfo.appInfo = m_appInfo;
-    m_extraInfo.num_of_appmarker = 0;
-
     mThumbnailScaler.reset(ThumbnailScaler::createInstance());
 
     ALOGI("ExynosJpegEncoderForCamera Created: %p, ION %d", this, m_fdIONClient);
@@ -350,12 +346,8 @@ int ExynosJpegEncoderForCamera::encode(int *size, exif_attribute_t *exifInfo,
         return encode(size, exifInfo, fdJpegBuffer, pcJpegBuffer, extra);
     }
 
-    m_extraInfo.num_of_appmarker = 0;
-    memset(m_appInfo, 0, sizeof(m_appInfo));
-
-    ExtractDebugAttributeInfo(debugInfo, &m_extraInfo);
-
-    return encode(size, exifInfo, fdJpegBuffer, pcJpegBuffer, &m_extraInfo);
+    return encode(size, exifInfo, fdJpegBuffer, pcJpegBuffer,
+                  m_pAppWriter->GetDebugInfo(debugInfo));
 }
 
 int ExynosJpegEncoderForCamera::encode(int *size, exif_attribute_t *exifInfo,

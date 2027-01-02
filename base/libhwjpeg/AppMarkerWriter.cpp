@@ -51,17 +51,14 @@ CAppMarkerWriter::CAppMarkerWriter()
 
 CAppMarkerWriter::CAppMarkerWriter(char *base, exif_attribute_t *exif, debug_attribute_t *debug)
 {
-    extra_appinfo_t extraInfo;
-    app_info_t appInfo[15];
+    PrepareAppWriter(base, exif, GetDebugInfo(debug));
+}
 
-    memset(&extraInfo, 0, sizeof(extraInfo));
-    memset(&appInfo, 0, sizeof(appInfo));
-
-    extraInfo.appInfo = appInfo;
-
-    ExtractDebugAttributeInfo(debug, &extraInfo);
-
-    PrepareAppWriter(base, exif, &extraInfo);
+extra_appinfo_t *CAppMarkerWriter::GetDebugInfo(debug_attribute_t *debug)
+{
+    m_debugInfo.appInfo = m_appInfo;
+    ExtractDebugAttributeInfo(debug, &m_debugInfo);
+    return &m_debugInfo;
 }
 
 void CAppMarkerWriter::Init()

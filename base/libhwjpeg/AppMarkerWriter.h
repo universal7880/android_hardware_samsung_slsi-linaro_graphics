@@ -75,6 +75,11 @@ class CAppMarkerWriter {
     // Note that the address may not be aligned by 32-bit.
     char *m_pThumbSizePlaceholder;
 
+    // The camera HAL allocates the encoder itself. Keep marker descriptors in
+    // the heap-owned writer until asynchronous compression has finished.
+    app_info_t m_appInfo[15];
+    extra_appinfo_t m_debugInfo;
+
     void Init();
 
     char *WriteAPP1(char *base, bool reserve_thumbnail_space, bool updating = false);
@@ -91,6 +96,7 @@ public:
     ~CAppMarkerWriter() { }
 
     void PrepareAppWriter(char *base, exif_attribute_t *exif, extra_appinfo_t *info);
+    extra_appinfo_t *GetDebugInfo(debug_attribute_t *debug);
 
     char *GetMainStreamBase() { return m_pMainBase; }
     char *GetThumbStreamBase() { return m_pThumbBase; }
